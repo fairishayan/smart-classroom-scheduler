@@ -1,0 +1,6 @@
+CREATE TABLE Timetable (
+    id SERIAL PRIMARY KEY,
+    subject VARCHAR(255) NOT NULL,
+    teacher VARCHAR(255) NOT NULL,
+    time_slot VARCHAR(255) NOT NULL
+);

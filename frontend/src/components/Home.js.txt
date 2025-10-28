@@ -1,0 +1,120 @@
+import React, { useState } from 'react';
+
+function Home() {
+  const [scheduleData, setScheduleData] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const generateSchedule = async () => {
+    setLoading(true);
+    try {
+      const response = await fetch('http://localhost:5000/api/generate-schedule', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          subjects: ['Math', 'Science', 'English', 'History'],
+          teachers: ['Teacher A', 'Teacher B', 'Teacher C'],
+          classrooms: ['Room 101', 'Room 102', 'Room 103'],
+          time_slots: ['9:00-10:00', '10:00-11:00', '11:00-12:00']
+        })
+      });
+      const data = await response.json();
+      setScheduleData(data);
+    } catch (error) {
+      console.error('Error generating schedule:', error);
+    }
+    setLoading(false);
+  };
+
+  return (
+    <div>
+      {/* Hero Section */}
+      <section className="hero-section bg-gradient text-white py-5">
+        <div className="container">
+          <div className="row align-items-center">
+            <div className="col-lg-6">
+              <h1 className="display-4 fw-bold mb-4">Smart Classroom & Timetable Scheduler</h1>
+              <p className="lead mb-4">Revolutionize your educational scheduling with AI-powered automation</p>
+              <button className="btn btn-light btn-lg me-3" onClick={generateSchedule} disabled={loading}>
+                {loading ? <i className="fas fa-spinner fa-spin me-2"></i> : <i className="fas fa-calendar-plus me-2"></i>}
+                {loading ? 'Generating...' : 'Generate Schedule'}
+              </button>
+            </div>
+            <div className="col-lg-6">
+              <div className="text-center">
+                <i className="fas fa-chalkboard-teacher display-1 text-light opacity-75"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Schedule Display */}
+      {scheduleData && (
+        <section className="py-5">
+          <div className="container">
+            <h2 className="text-center mb-4">Generated Schedule</h2>
+            <div className="table-responsive">
+              <table className="table table-striped table-hover">
+                <thead className="table-dark">
+                  <tr>
+                    <th>Time Slot</th>
+                    <th>Subject</th>
+                    <th>Teacher</th>
+                    <th>Classroom</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scheduleData.schedule && scheduleData.schedule.map((item, index) => (
+                    <tr key={index}>
+                      <td>{item.time_slot}</td>
+                      <td>{item.subject}</td>
+                      <td>{item.teacher}</td>
+                      <td>{item.classroom}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Features Preview */}
+      <section className="py-5 bg-light">
+        <div className="container">
+          <div className="row">
+            <div className="col-md-4 mb-4">
+              <div className="card h-100">
+                <div className="card-body text-center">
+                  <i className="fas fa-robot fa-3x text-primary mb-3"></i>
+                  <h5 className="card-title">AI-Powered</h5>
+                  <p className="card-text">Advanced algorithms for optimal scheduling</p>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-4 mb-4">
+              <div className="card h-100">
+                <div className="card-body text-center">
+                  <i className="fas fa-clock fa-3x text-success mb-3"></i>
+                  <h5 className="card-title">Time Efficient</h5>
+                  <p className="card-text">Save hours of manual scheduling work</p>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-4 mb-4">
+              <div className="card h-100">
+                <div className="card-body text-center">
+                  <i className="fas fa-users fa-3x text-info mb-3"></i>
+                  <h5 className="card-title">User Friendly</h5>
+                  <p className="card-text">Easy to use interface for everyone</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default Home;

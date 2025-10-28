@@ -1,0 +1,70 @@
+import React, { useState } from 'react';
+import Home from './components/Home';
+import About from './components/About';
+import Contact from './components/Contact';
+import Features from './components/Features';
+import Team from './components/Team';
+
+function App() {
+  const [currentPage, setCurrentPage] = useState('home');
+
+  const renderPage = () => {
+    switch(currentPage) {
+      case 'about': return <About />;
+      case 'contact': return <Contact />;
+      case 'features': return <Features />;
+      case 'team': return <Team />;
+      default: return <Home />;
+    }
+  };
+
+  return (
+    <div className="App">
+      {/* Navigation */}
+      <nav className="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div className="container">
+          <a className="navbar-brand" href="#" onClick={() => setCurrentPage('home')}>
+            <i className="fas fa-calendar-alt me-2"></i>
+            Smart Classroom Scheduler
+          </a>
+          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span className="navbar-toggler-icon"></span>
+          </button>
+          <div className="collapse navbar-collapse" id="navbarNav">
+            <ul className="navbar-nav ms-auto">
+              <li className="nav-item">
+                <a className="nav-link" href="#" onClick={() => setCurrentPage('home')}>Home</a>
+              </li>
+              <li className="nav-item">
+                <a className="nav-link" href="#" onClick={() => setCurrentPage('features')}>Features</a>
+              </li>
+              <li className="nav-item">
+                <a className="nav-link" href="#" onClick={() => setCurrentPage('about')}>About</a>
+              </li>
+              <li className="nav-item">
+                <a className="nav-link" href="#" onClick={() => setCurrentPage('team')}>Team</a>
+              </li>
+              <li className="nav-item">
+                <a className="nav-link" href="#" onClick={() => setCurrentPage('contact')}>Contact</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main style={{marginTop: '76px'}}>
+        {renderPage()}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-dark text-white text-center py-3 mt-5">
+        <div className="container">
+          <p>&copy; 2024 Smart Classroom Scheduler. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,5 @@
+Flask==2.0.1
+Flask-Cors==3.0.10
+numpy==1.19.5
+pandas==1.1.5
+ortools==7.8

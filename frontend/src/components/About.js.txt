@@ -1,0 +1,53 @@
+import React from 'react';
+
+function About() {
+  return (
+    <div className="container py-5">
+      <div className="row">
+        <div className="col-lg-8 mx-auto">
+          <h1 className="text-center mb-5">About Smart Classroom Scheduler</h1>
+          
+          <div className="card shadow-lg">
+            <div className="card-body p-5">
+              <h3 className="text-primary mb-4">Project Overview</h3>
+              <p className="lead">
+                The Smart Classroom and Timetable Scheduler is an innovative solution designed to 
+                automate the complex process of educational scheduling using artificial intelligence.
+              </p>
+              
+              <h4 className="mt-4 mb-3">Key Objectives</h4>
+              <ul className="list-unstyled">
+                <li className="mb-2"><i className="fas fa-check text-success me-2"></i> Eliminate scheduling conflicts</li>
+                <li className="mb-2"><i className="fas fa-check text-success me-2"></i> Optimize resource allocation</li>
+                <li className="mb-2"><i className="fas fa-check text-success me-2"></i> Reduce manual effort</li>
+                <li className="mb-2"><i className="fas fa-check text-success me-2"></i> Improve educational efficiency</li>
+              </ul>
+              
+              <h4 className="mt-4 mb-3">Technology Stack</h4>
+              <div className="row">
+                <div className="col-md-6">
+                  <h6>Frontend</h6>
+                  <ul>
+                    <li>React.js</li>
+                    <li>Bootstrap 5</li>
+                    <li>Font Awesome</li>
+                  </ul>
+                </div>
+                <div className="col-md-6">
+                  <h6>Backend</h6>
+                  <ul>
+                    <li>Python Flask</li>
+                    <li>SQLite Database</li>
+                    <li>AI Algorithms</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default About;

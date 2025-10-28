@@ -1,0 +1,10 @@
+class Timetable:
+    def __init__(self, subjects, teachers, time_slots):
+        self.subjects = subjects
+        self.teachers = teachers
+        self.time_slots = time_slots
+        self.schedule = {}
+
+    def generate_timetable(self):
+        # Logic to fill the timetable
+        pass

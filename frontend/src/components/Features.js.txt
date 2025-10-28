@@ -1,0 +1,84 @@
+import React from 'react';
+
+function Features() {
+  const features = [
+    {
+      icon: 'fas fa-brain',
+      title: 'Intelligent Scheduling',
+      description: 'AI-powered algorithms that learn and adapt to create optimal schedules',
+      color: 'primary'
+    },
+    {
+      icon: 'fas fa-conflict',
+      title: 'Conflict Resolution',
+      description: 'Automatically detects and resolves scheduling conflicts in real-time',
+      color: 'danger'
+    },
+    {
+      icon: 'fas fa-chart-line',
+      title: 'Resource Optimization',
+      description: 'Maximizes the utilization of classrooms, teachers, and time slots',
+      color: 'success'
+    },
+    {
+      icon: 'fas fa-mobile-alt',
+      title: 'Responsive Design',
+      description: 'Works seamlessly across all devices - desktop, tablet, and mobile',
+      color: 'info'
+    },
+    {
+      icon: 'fas fa-download',
+      title: 'Export Options',
+      description: 'Export schedules in multiple formats including PDF, Excel, and CSV',
+      color: 'warning'
+    },
+    {
+      icon: 'fas fa-shield-alt',
+      title: 'Secure & Reliable',
+      description: 'Built with security best practices and reliable data management',
+      color: 'secondary'
+    }
+  ];
+
+  return (
+    <div className="container py-5">
+      <div className="text-center mb-5">
+        <h1 className="display-4 fw-bold text-primary">Powerful Features</h1>
+        <p className="lead">Discover what makes our scheduler stand out</p>
+      </div>
+
+      <div className="row">
+        {features.map((feature, index) => (
+          <div key={index} className="col-lg-4 col-md-6 mb-4">
+            <div className="card h-100 shadow-sm hover-card">
+              <div className="card-body text-center p-4">
+                <div className={`feature-icon mb-4`}>
+                  <i className={`${feature.icon} fa-3x text-${feature.color}`}></i>
+                </div>
+                <h5 className="card-title">{feature.title}</h5>
+                <p className="card-text text-muted">{feature.description}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="row mt-5">
+        <div className="col-12">
+          <div className="card bg-gradient text-white">
+            <div className="card-body p-5 text-center">
+              <h3 className="mb-3">Ready to Get Started?</h3>
+              <p className="lead mb-4">Experience the future of educational scheduling today</p>
+              <button className="btn btn-light btn-lg">
+                <i className="fas fa-play me-2"></i>
+                Try Demo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Features;

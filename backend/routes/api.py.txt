@@ -1,0 +1,11 @@
+from flask import Blueprint, request, jsonify
+from models.timetable_model import Timetable
+
+api = Blueprint('api', __name__)
+
+@api.route('/api/generate-schedule', methods=['POST'])
+def generate_schedule():
+    data = request.json
+    timetable = Timetable(data['subjects'], data['teachers'], data['time_slots'])
+    timetable.generate_timetable()
+    return jsonify(timetable.schedule)
